@@ -9,8 +9,10 @@ int numcomStr();
 
 // creates a new file
 // add check to make sure file doesnt exist first,
-//  if it does ask user if they want to overwride it
 int new();
+
+// deletes a chosen file
+int delete(char** args);
 
 // exits program
 int ex();

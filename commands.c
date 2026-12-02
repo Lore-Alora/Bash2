@@ -14,7 +14,8 @@ char *comStr[] = {
     "pwd",
     // "cd",//future work
     "exit",
-    "new" //,
+    "new",
+    "del"//,
     // "read",
     // "run"
 };
@@ -25,7 +26,8 @@ char *comDesc[] = {
     "show current directory",
     // "change directory",//future work
     "end terminal",
-    "create a new file"//,
+    "create a new file",
+    "delete a file"
     // "read a file",
     // "run a program"
 };
@@ -37,9 +39,13 @@ int numcomStr() {
 
 // creates a new file
 // add check to make sure file doesnt exist first,
-//  if it does ask user if they want to overwride it
 int new(char** args) {
-    FILE *fptr;
+    FILE *fptr = fopen(args[1], "r");
+    if (fptr) {
+         fclose(fptr);
+        printf("file already exists\n");
+        return 1;
+    }
     fptr = fopen(args[1], "w");
     if (fptr == NULL) {
         printf("Error creating the file.\n");
@@ -47,6 +53,15 @@ int new(char** args) {
     }
     fclose(fptr);
     return 1;
+}
+
+int delete(char** args) {
+    //
+    if (remove(args[1]) == 0) {
+        printf("%s deleted successfully.\n", args[1]);
+    } else {
+        printf("could not delete file");
+    }
 }
 
 // returns 0 to exit out of terminal
@@ -100,7 +115,8 @@ int (*comFun[]) (char**) = {
     &pwd,
     // &cd,//future work
     &ex,
-    &new//,
+    &new,
+    &delete
     // &red,
     // &run
 };
