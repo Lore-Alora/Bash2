@@ -60,7 +60,7 @@ int delete(char** args) {
     if (remove(args[1]) == 0) {
         printf("%s deleted successfully.\n", args[1]);
     } else {
-        printf("could not delete file");
+        printf("could not delete %s\n", args[1]);
     }
 }
 
