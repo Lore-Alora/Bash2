@@ -15,8 +15,8 @@ char *comStr[] = {
     // "cd",//future work
     "exit",
     "new",
-    "del"//,
-    // "read",
+    "del",
+    "read"//,
     // "run"
 };
 
@@ -27,8 +27,8 @@ char *comDesc[] = {
     // "change directory",//future work
     "end terminal",
     "create a new file",
-    "delete a file"
-    // "read a file",
+    "delete a file",
+    "read a file"//,
     // "run a program"
 };
 
@@ -40,18 +40,18 @@ int numcomStr() {
 // creates a new file
 // add check to make sure file doesnt exist first,
 int new(char** args) {
-    FILE *fptr = fopen(args[1], "r");
-    if (fptr) {
-         fclose(fptr);
+    FILE *file = fopen(args[1], "r");
+    if (file) {
+         fclose(file);
         printf("file already exists\n");
         return 1;
     }
-    fptr = fopen(args[1], "w");
-    if (fptr == NULL) {
+    file = fopen(args[1], "w");
+    if (file == NULL) {
         printf("Error creating the file.\n");
         return 1;
     }
-    fclose(fptr);
+    fclose(file);
     return 1;
 }
 
@@ -71,7 +71,18 @@ int ex(char** args) {
 
 // reads and prints out a files contents
 int red(char** args) {
-    return 0;
+    FILE *file = fopen(args[1], "r");
+    if (file == NULL) {
+        printf("file can not be opened");
+    } else {
+        char buffer[256];
+        while (fgets(buffer, sizeof(buffer), file) != NULL) {
+            printf("%s", buffer);
+        }
+        printf("\n");
+        fclose(file);
+    }
+    return 1;
 }
 
 // potentially save previous commands into a txt file
@@ -116,7 +127,7 @@ int (*comFun[]) (char**) = {
     // &cd,//future work
     &ex,
     &new,
-    &delete
-    // &red,
+    &delete,
+    &red//,
     // &run
 };
