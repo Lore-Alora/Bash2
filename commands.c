@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "commands.h"
 
 #ifdef _WIN32
@@ -16,8 +17,8 @@ char *comStr[] = {
     "exit",
     "new",
     "del",
-    "read"//,
-    // "run"
+    "read",
+    "run"
 };
 
 // descriptin for commands
@@ -28,8 +29,8 @@ char *comDesc[] = {
     "end terminal",
     "create a new file",
     "delete a file",
-    "read a file"//,
-    // "run a program"
+    "read a file",
+    "run a program"
 };
 
 
@@ -99,7 +100,18 @@ int red(char** args) {
 
 // runs a file
 int run(char** args) {
-    return 0;
+    char command[256];
+    snprintf(command, sizeof(command), "gcc %s -o bash2run", args[1]);
+    // printf("%s\n", command); //test to see command structure
+
+    int status = system(command);
+    if (status == 0) {
+        system("./bash2run");
+        printf("\n");
+    }
+
+
+    return 1;
 }
 
 // prints current directory
@@ -128,6 +140,6 @@ int (*comFun[]) (char**) = {
     &ex,
     &new,
     &delete,
-    &red//,
-    // &run
+    &red,
+    &run
 };
