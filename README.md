@@ -16,6 +16,7 @@ This project is will be a functioning mini unix shell
 
 * there are 4 important files for the program to run
 * bash_2.c commands.c commands.h and Makefile
+* there are two test files that are not necessary but can be used for testing read and run
 
 ### Executing program
 
@@ -49,6 +50,6 @@ Lore(alora) Boatwright-Mars
 
 ## Version History
 
-MIDTERM
+FINAL
 
 FALL 2026 CS 370, Instructor: Pallavi Deogade
